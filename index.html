@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Quiz IA & Marketing</title>
+<style>
+:root{--bg:#0d0d0d;--card:#171717;--card2:#1f1f1f;--text:#f7f7f7;--muted:#c9c9c9;--orange:#ff9800;--yellow:#ffd54f;--border:#2d2d2d;--good:#76f7a0;--bad:#ff7d7d}
+*{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:linear-gradient(180deg,#090909,#121212 55%,#0d0d0d);color:var(--text);min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;padding:24px}
+.hero,.card{background:linear-gradient(180deg,rgba(31,31,31,.98),rgba(20,20,20,.98));border:1px solid var(--border);border-radius:22px;box-shadow:0 18px 50px rgba(0,0,0,.28)}
+.hero{padding:22px;margin-bottom:18px;background:linear-gradient(135deg,rgba(255,152,0,.12),rgba(255,213,79,.08));border-color:#37290c}
+.badge{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,152,0,.18);color:var(--orange);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+h1{margin:12px 0 8px;font-size:clamp(28px,4vw,46px);line-height:1.03} p{margin:0;color:var(--muted);line-height:1.6}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{padding:20px}
+.hidden{display:none !important}
+label{display:block;font-size:13px;color:#e8e8e8;margin:0 0 7px;font-weight:700}
+input,select,button,textarea{font:inherit}
+input,select,textarea{width:100%;background:#111;border:1px solid #333;color:var(--text);border-radius:14px;padding:13px 14px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(255,213,79,.12)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{border:none;border-radius:14px;padding:13px 16px;font-weight:800;cursor:pointer}
+.primary{background:linear-gradient(135deg,var(--orange),var(--yellow));color:#111}.secondary{background:transparent;border:1px solid #444;color:var(--text)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.progress{height:10px;background:#232323;border-radius:999px;overflow:hidden;margin:14px 0 16px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--yellow));transition:width .25s}
+.q{font-size:23px;line-height:1.28;font-weight:900;margin:10px 0 16px}.opts{display:grid;gap:11px}.opt{width:100%;text-align:left;background:var(--card2);border:1px solid #343434;color:var(--text);border-radius:15px;padding:13px 14px;cursor:pointer}.opt.sel{border-color:var(--yellow);background:#2c2410}
+.small{color:var(--muted);font-size:13px}
+.tableWrap{overflow:auto;border:1px solid #2d2d2d;border-radius:16px}
+table{width:100%;border-collapse:collapse;min-width:920px} th,td{padding:12px 10px;border-bottom:1px solid #2b2b2b;vertical-align:top;text-align:left;font-size:14px} th{position:sticky;top:0;background:#171717}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}.box{background:#121212;border:1px solid #2d2d2d;border-radius:16px;padding:14px}.box .v{font-size:28px;font-weight:1000;color:var(--yellow)}
+.adminNote{color:#9f9f9f;font-size:13px;margin-top:10px}.tag{display:inline-block;padding:5px 10px;border-radius:999px;background:#2a2a2a;color:#ddd;font-size:12px;font-weight:800}
+@media(max-width:860px){.grid,.row,.kpi{grid-template-columns:1fr}.q{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <span class="badge">Quiz avançado</span>
+    <h1>Quiz sobre marketing digital, IA e performance</h1>
+    <p>O participante preenche nome, idade e função. As perguntas mudam conforme o que ele faz, e o admin vê tudo em um painel protegido por login.</p>
+  </section>
+
+  <section id="loginScreen" class="grid">
+    <div class="card">
+      <h2 style="margin:0 0 10px">Acesso admin</h2>
+      <p class="small">Login: <b>admin</b> | Senha: <b>admin1</b></p>
+      <div style="margin-top:14px">
+        <label for="adminUser">Usuário</label>
+        <input id="adminUser" placeholder="Digite o usuário" />
+      </div>
+      <div style="margin-top:12px">
+        <label for="adminPass">Senha</label>
+        <input id="adminPass" type="password" placeholder="Digite a senha" />
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="loginBtn">Entrar no painel</button>
+      </div>
+      <div class="adminNote">Observação: neste arquivo HTML o login é apenas local no navegador.</div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin:0 0 10px">Participante</h2>
+      <p class="small">Preencha seus dados para iniciar o quiz.</p>
+      <div class="row" style="margin-top:14px">
+        <div><label for="name">Nome</label><input id="name" placeholder="Nome completo" /></div>
+        <div><label for="age">Idade</label><input id="age" type="number" min="10" max="100" placeholder="Idade" /></div>
+      </div>
+      <div style="margin-top:12px">
+        <label for="role">O que você faz?</label>
+        <select id="role">
+          <option value="">Selecione</option>
+          <option>Social Media</option>
+          <option>Designer</option>
+          <option>Copywriter</option>
+          <option>Gestor de Tráfego</option>
+          <option>Influenciador</option>
+          <option>Empreendedor</option>
+          <option>Estudante</option>
+          <option>Outro</option>
+        </select>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="startBtn">Começar quiz</button>
+      </div>
+      <div class="adminNote">O questionário seguinte adapta algumas perguntas ao que a pessoa faz.</div>
+    </div>
+  </section>
+
+  <section id="quizScreen" class="card hidden" style="margin-top:18px">
+    <div class="top">
+      <div>
+        <span class="tag" id="roleTag">Perfil</span>
+        <div class="small" id="participantInfo" style="margin-top:6px"></div>
+      </div>
+      <div class="small" id="stepInfo">Pergunta 1 de 1</div>
+    </div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="q" id="qText"></div>
+    <div class="opts" id="opts"></div>
+    <div class="actions">
+      <button class="btn primary" id="nextBtn">Próxima</button>
+      <button class="btn secondary" id="restartBtn">Reiniciar</button>
+    </div>
+  </section>
+
+  <section id="resultScreen" class="card hidden" style="margin-top:18px">
+    <div class="top">
+      <div><span class="badge">Resultado</span></div>
+      <div class="small" id="resultParticipant"></div>
+    </div>
+    <div class="kpi">
+      <div class="box"><div class="small">Score geral</div><div class="v" id="scoreOut">0%</div></div>
+      <div class="box"><div class="small">Marketing</div><div class="v" id="mktOut">0%</div></div>
+      <div class="box"><div class="small">IA</div><div class="v" id="aiOut">0%</div></div>
+    </div>
+    <h3 id="finalTitle" style="margin:16px 0 10px"></h3>
+    <p id="finalText" class="small" style="font-size:15px;line-height:1.7"></p>
+    <div class="actions">
+      <button class="btn primary" id="backToQuizBtn">Ver respostas</button>
+      <button class="btn secondary" id="openAdminBtn">Abrir painel admin</button>
+    </div>
+  </section>
+
+  <section id="adminScreen" class="card hidden" style="margin-top:18px">
+    <div class="top">
+      <div>
+        <span class="badge">Painel admin</span>
+        <div class="small" style="margin-top:6px">Somente você acessa depois do login.</div>
+      </div>
+      <button class="btn secondary" id="logoutBtn">Sair</button>
+    </div>
+    <div class="tableWrap" style="margin-top:16px">
+      <table>
+        <thead>
+          <tr>
+            <th>Data</th><th>Nome</th><th>Idade</th><th>Função</th><th>Score</th><th>Marketing</th><th>IA</th><th>Resposta 1</th><th>Resposta 2</th><th>Resposta 3</th><th>Resposta 4</th><th>Resposta 5</th><th>Resposta 6</th><th>Resposta 7</th><th>Resposta 8</th><th>Resposta 9</th><th>Resposta 10</th>
+          </tr>
+        </thead>
+        <tbody id="adminBody"></tbody>
+      </table>
+    </div>
+    <div class="adminNote">As respostas ficam salvas localmente neste navegador em localStorage.</div>
+  </section>
+</div>
+<script>
+const adminUser='admin', adminPass='admin1';
+const baseQuestions = [
+  {k:'mkt', t:'No marketing, você consegue pensar em audiência, oferta e conversão ao mesmo tempo?', o:['Sim, sempre','Quase sempre','Às vezes','Ainda não'], s:[3,2,1,0]},
+  {k:'ai', t:'Você usa IA para acelerar ideias, análise ou produção sem depender de tudo manualmente?', o:['Muito','Às vezes','Raramente','Nunca'], s:[3,2,1,0]},
+  {k:'mkt', t:'Quando vê uma campanha, você consegue identificar o objetivo principal dela?', o:['Sempre','Na maioria das vezes','Poucas vezes','Não'], s:[3,2,1,0]},
+  {k:'ai', t:'Você sabe fazer boas perguntas para uma IA gerar respostas melhores?', o:['Sim, com facilidade','Mais ou menos','Pouco','Não'], s:[3,2,1,0]},
+  {k:'mkt', t:'Você entende a diferença entre alcance, engajamento e venda?', o:['Sim','Em parte','Pouco','Não'], s:[3,2,1,0]},
+  {k:'ai', t:'Você revisa e ajusta o que a IA entrega antes de usar no trabalho?', o:['Sempre','Quase sempre','Às vezes','Nunca'], s:[3,2,1,0]},
+  {k:'mkt', t:'Se uma estratégia não performa, você consegue testar outra sem travar?', o:['Sim','Na maioria','Às vezes','Não'], s:[3,2,1,0]},
+  {k:'ai', t:'Você consegue automatizar partes repetitivas do seu trabalho?', o:['Sim','Algumas','Poucas','Não'], s:[3,2,1,0]},
+  {k:'mkt', t:'Você pensa em posicionamento, percepção e autoridade ao comunicar?', o:['Sempre','Quase sempre','Raramente','Nunca'], s:[3,2,1,0]},
+  {k:'ai', t:'Você consegue usar IA sem perder seu tom humano e sua visão?', o:['Sim','Mais ou menos','Pouco','Não'], s:[3,2,1,0]}
+];
+const roleQuestions = {
+  'Social Media': [
+    'Você cria conteúdo com intenção de retenção e não só por estética?',
+    'Você analisa métricas para decidir o próximo conteúdo?',
+    'Você consegue montar um calendário editorial com estratégia?',
+    'Você adapta a linguagem para cada plataforma?',
+    'Você usa IA para gerar variações de legenda e gancho?',
+    'Você sabe testar formato, copy e CTA?',
+    'Você consegue identificar o que fez um post performar?',
+    'Você sabe diferenciar engajamento real de vaidade?'
+  ],
+  'Gestor de Tráfego': [
+    'Você sabe interpretar CPA, ROAS e CTR com segurança?',
+    'Você testa criativos com lógica de escala?',
+    'Você entende público frio, morno e quente?',
+    'Você consegue pausar uma campanha ruim sem apego?',
+    'Você usa IA para analisar dados e levantar hipóteses?',
+    'Você otimiza campanha olhando margem e não só volume?',
+    'Você sabe o que é um bom funil de aquisição?',
+    'Você consegue explicar resultado para cliente de forma clara?'
+  ],
+  'Designer': [
+    'Você desenha pensando em conversão e não só em beleza?',
+    'Você sabe adaptar layout para feed, story e landing page?',
+    'Você usa IA para acelerar variações e referências?',
+    'Você consegue manter consistência visual de marca?',
+    'Você entende hierarquia visual e CTA?',
+    'Você revisa detalhes para evitar ruído de comunicação?',
+    'Você consegue trabalhar rápido sem perder qualidade?',
+    'Você sabe criar peças que vendem ideia, não só aparência?'
+  ],
+  'Copywriter': [
+    'Você entende dor, desejo e objeção antes de escrever?',
+    'Você sabe criar ganchos fortes sem soar forçado?',
+    'Você adapta copy para diferentes públicos e estágios de consciência?',
+    'Você usa IA para gerar ideias, mas finaliza com voz própria?',
+    'Você sabe escrever para conversão e também para relacionamento?',
+    'Você testa ângulos, promessas e CTAs?',
+    'Você consegue escrever com clareza para vender sem exagero?',
+    'Você sabe identificar linguagem que gera confiança?'
+  ],
+  'Empreendedor': [
+    'Você pensa em oferta, aquisição e retenção ao mesmo tempo?',
+    'Você toma decisão com base em dados ou só intuição?',
+    'Você usa IA para organizar ideias, processos e produtividade?',
+    'Você consegue priorizar o que traz resultado de verdade?',
+    'Você sabe vender sem depender só de indicação?',
+    'Você constrói autoridade digital de forma consistente?',
+    'Você aceita testar e ajustar rápido quando algo falha?',
+    'Você entende que marca forte é construção de longo prazo?'
+  ],
+  'Influenciador': [
+    'Você entende que presença digital precisa de estratégia?',
+    'Você sabe equilibrar autenticidade e posicionamento?',
+    'Você usa IA para ganhar velocidade sem perder identidade?',
+    'Você consegue criar conteúdo com constância?',
+    'Você sabe transformar atenção em comunidade?',
+    'Você entende como monetizar sem destruir confiança?',
+    'Você acompanha métricas além de likes?',
+    'Você sabe construir narrativa pessoal com consistência?'
+  ],
+  'Estudante': [
+    'Você aprende rápido quando recebe contexto prático?',
+    'Você usa IA para estudar, resumir e organizar conhecimento?',
+    'Você consegue aplicar teoria em exemplo real?',
+    'Você tem disciplina para estudar mesmo sem motivação?',
+    'Você sabe pesquisar sem depender só de respostas prontas?',
+    'Você se adapta bem a feedback?',
+    'Você gosta de experimentar ferramentas digitais novas?',
+    'Você consegue manter constância nos estudos?'
+  ],
+  'Outro': [
+    'Você usa ferramentas digitais para ser mais eficiente?',
+    'Você consegue aprender processos novos com rapidez?',
+    'Você sabe se comunicar de forma clara no online?',
+    'Você adapta seu trabalho ao digital sem resistência?',
+    'Você usa IA ou automação em alguma parte da rotina?',
+    'Você consegue lidar com mudança de estratégia?',
+    'Você pensa em presença digital como oportunidade?',
+    'Você sabe organizar prioridades para crescer online?'
+  ]
+};
+let participant = {}, allQuestions = [], answers = [], i = 0, access=false;
+function ls(){ return JSON.parse(localStorage.getItem('quiz_db')||'[]'); }
+function save(record){ const arr = ls(); arr.unshift(record); localStorage.setItem('quiz_db', JSON.stringify(arr)); }
+function buildQuestions(){ const extra = (roleQuestions[participant.role]||roleQuestions['Outro']).map((q,idx)=>({k:'role', t:q, o:['Sempre','Na maioria das vezes','Às vezes','Quase nunca'], s:[3,2,1,0]})); allQuestions = [...baseQuestions, ...extra]; answers = Array(allQuestions.length).fill(null); }
+function openScreen(id){ ['loginScreen','quizScreen','resultScreen','adminScreen'].forEach(x=>document.getElementById(x).classList.add('hidden')); document.getElementById(id).classList.remove('hidden'); }
+function render(){ const q = allQuestions[i]; document.getElementById('qText').textContent = q.t; document.getElementById('stepInfo').textContent = `Pergunta ${i+1} de ${allQuestions.length}`; document.getElementById('bar').style.width = `${(i/allQuestions.length)*100}%`; document.getElementById('roleTag').textContent = participant.role; document.getElementById('participantInfo').textContent = `${participant.name} • ${participant.age} anos • ${participant.role}`; const opts = document.getElementById('opts'); opts.innerHTML=''; q.o.forEach((txt,idx)=>{ const b=document.createElement('button'); b.className='opt'+(answers[i]===idx?' sel':''); b.textContent=txt; b.onclick=()=>{ answers[i]=idx; render(); }; opts.appendChild(b); }); document.getElementById('nextBtn').textContent = i===allQuestions.length-1 ? 'Finalizar' : 'Próxima'; }
+function finish(){ const max = allQuestions.length*3; const total = allQuestions.reduce((a,q,idx)=>a+q.s[answers[idx]??3],0); const mktQs = allQuestions.map((q,idx)=>q.k==='mkt'?idx:null).filter(v=>v!==null); const aiQs = allQuestions.map((q,idx)=>q.k==='ai'?idx:null).filter(v=>v!==null); const roleQs = allQuestions.map((q,idx)=>q.k==='role'?idx:null).filter(v=>v!==null); const sum = arr => arr.reduce((a,idx)=>a+allQuestions[idx].s[answers[idx]??3],0); const score = Math.round(total/max*100); const mkts = Math.round(sum(mktQs)/(mktQs.length*3)*100); const ais = Math.round(sum(aiQs)/(aiQs.length*3)*100); const roles = Math.round(sum(roleQs)/(roleQs.length*3)*100); let title='', text=''; if(score>=80){title='Perfil muito forte'; text='Você demonstra estratégia, abertura para IA, visão prática e potencial alto para crescer em comunidade e no mercado digital.'} else if(score>=55){title='Perfil promissor'; text='Você tem boa base, mas ainda pode subir em estratégia, consistência, leitura de dados e uso inteligente de IA.'} else {title='Perfil em desenvolvimento'; text='Você ainda precisa fortalecer consistência, visão estratégica e profundidade para performar melhor no digital.'} document.getElementById('scoreOut').textContent=score+'%'; document.getElementById('mktOut').textContent=mkts+'%'; document.getElementById('aiOut').textContent=ais+'%'; document.getElementById('finalTitle').textContent=title; document.getElementById('finalText').textContent=text; document.getElementById('resultParticipant').textContent=`${participant.name} • ${participant.age} anos • ${participant.role}`; save({ts:new Date().toISOString(), ...participant, score, mkt:mkts, ai:ais, answers:allQuestions.map((q,idx)=>q.t+': '+q.o[answers[idx]??3])}); openScreen('resultScreen'); }
+function renderAdmin(){ const body=document.getElementById('adminBody'); const rows = ls().map(r=>`<tr><td>${new Date(r.ts).toLocaleString('pt-BR')}</td><td>${r.name}</td><td>${r.age}</td><td>${r.role}</td><td>${r.score}%</td><td>${r.mkt}%</td><td>${r.ai}%</td>${r.answers.map(x=>'<td>'+x+'</td>').join('')}</tr>`).join(''); body.innerHTML = rows || '<tr><td colspan="17">Nenhuma resposta ainda.</td></tr>'; }
+function tryLogin(){ const u=document.getElementById('adminUser').value.trim(), p=document.getElementById('adminPass').value.trim(); if(u===adminUser && p===adminPass){ access=true; renderAdmin(); openScreen('adminScreen'); } else alert('Login ou senha inválidos'); }
+document.getElementById('loginBtn').onclick=tryLogin;
+document.getElementById('startBtn').onclick=()=>{
+  const name=document.getElementById('name').value.trim(), age=document.getElementById('age').value.trim(), role=document.getElementById('role').value;
+  if(!name||!age||!role) return alert('Preencha nome, idade e o que faz.');
+  participant={name,age,role}; buildQuestions(); i=0; openScreen('quizScreen'); render();
+};
+document.getElementById('nextBtn').onclick=()=>{
+  if(answers[i]===null) return alert('Escolha uma resposta para continuar.');
+  if(i===allQuestions.length-1) return finish();
+  i++; render();
+};
+document.getElementById('restartBtn').onclick=()=>{ openScreen('loginScreen'); };
+document.getElementById('backToQuizBtn').onclick=()=>{ openScreen('quizScreen'); };
+document.getElementById('openAdminBtn').onclick=()=>{ if(access){ renderAdmin(); openScreen('adminScreen'); } else { openScreen('loginScreen'); } };
+document.getElementById('logoutBtn').onclick=()=>{ access=false; openScreen('loginScreen'); };
+</script>
+</body>
+</html>
